@@ -4,9 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>智慧辦公室平台 · 文具領用系統（原型）</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- 字型：Noto Sans TC（由 jsDelivr 載入，避免 Google Fonts 被擋時退回系統字型、字重看起來偏細） -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-tc@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-tc@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-tc@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-tc@5/700.css">
 <style>
 /* ================= Design tokens (Color Guidance) ================= */
 :root{
@@ -56,11 +59,11 @@ svg{display:block;flex-shrink:0}
 .body-s{font-size:14px;line-height:20px}
 
 /* ================= Header ================= */
-.app-header{height:72px;background:var(--sf-primary);display:flex;align-items:center;padding:0 24px 0 20px;gap:16px;position:relative;z-index:20}
+.app-header{height:72px;background:linear-gradient(90deg,#ffffff 15%,#dec1ce 85%);display:flex;align-items:center;padding:0 24px 0 20px;gap:16px;position:relative;z-index:20}
 .hamburger{width:32px;height:32px;display:grid;place-items:center;color:var(--tx-2)}
 .brand{display:flex;align-items:center;gap:12px}
 .brand img{height:46px;margin:0 -4px}
-.brand span{font-size:24px;line-height:32px;font-weight:700;letter-spacing:.2px;color:var(--tx-1)}
+.brand span{font-size:24px;line-height:32px;font-weight:500;letter-spacing:.2px;color:var(--tx-1)}
 .header-right{margin-left:auto;display:flex;align-items:center;gap:28px}
 .plant{display:flex;align-items:center;gap:10px;color:var(--tx-3)}
 .select-wrap{position:relative;display:inline-flex}
@@ -68,9 +71,13 @@ svg{display:block;flex-shrink:0}
 .select-wrap select:focus{border-color:var(--bd-theme)}
 .select-wrap .chev{position:absolute;right:12px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--tx-4)}
 .plant .select-wrap{width:180px}
+.plant .select-wrap select{border-color:transparent;font-size:18px}
+.plant .select-wrap select:focus{border-color:var(--bd-theme)}
 .bell{position:relative;color:var(--tx-2);width:32px;height:32px;display:grid;place-items:center}
 .bell .badge{position:absolute;top:-2px;right:-2px;min-width:17px;height:17px;border-radius:9px;background:var(--error-em);color:#fff;font-size:11px;line-height:17px;font-weight:600;text-align:center;border:1.5px solid #fff}
-.user{display:flex;align-items:center;gap:8px;color:var(--tx-2);cursor:pointer}
+.user{display:flex;align-items:center;gap:8px;color:var(--tx-2);cursor:pointer;font-size:18px}
+.user .av{width:32px;height:32px;border-radius:50%;background:var(--bd-4);display:grid;place-items:center;color:var(--tx-3)}
+.user .av svg{width:20px;height:20px}
 
 /* ================= Primary tabs ================= */
 .tabbar{height:62px;background:var(--sf-bg);border-bottom:1px solid var(--bd-4);display:flex;align-items:stretch;padding:0 24px;gap:8px}
@@ -567,7 +574,7 @@ table.mt.cat-tree .code-inp{text-transform:uppercase}
       <div class="select-wrap"><select><option>大成台南總部</option><option>大成台北分公司</option><option>大成台中廠區</option></select><span class="chev" data-ic="chev"></span></div>
     </div>
     <button class="bell" title="通知"><span data-ic="bell"></span><span class="badge">1</span></button>
-    <div class="user"><span data-ic="user"></span><span class="uname">林益凡</span><span data-ic="caret"></span></div>
+    <div class="user"><span class="av" data-ic="user"></span><span class="uname">林益凡</span><span data-ic="caret"></span></div>
   </div>
 </header>
 
