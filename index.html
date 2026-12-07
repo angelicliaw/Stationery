@@ -31,14 +31,17 @@
   /* shadow */
   --sh-soft:0 2px 8px rgba(0,0,0,.04); --sh-casted:0 4px 14px rgba(0,0,0,.08);
   --sh-elevated:0 8px 28px rgba(89,76,91,.18); --sh-theme:0 6px 18px rgba(140,75,103,.22);
+  --sf-th-a:rgba(222,193,206,.85); /* 表頭底色（#dec1ce 85%） */
+  --bd-table:#dec1ce; /* 表格格線 */
+  --bd-input:#6a7282; /* 輸入框／下拉選單外框（0.5px） */
   --radius:8px;
   --font:'Noto Sans TC',system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
-body{font-family:var(--font);font-size:16px;line-height:24px;color:var(--tx-1);background:var(--sf-bg);-webkit-font-smoothing:antialiased}
+body{font-family:var(--font);font-size:18px;line-height:26px;color:var(--tx-1);background:var(--sf-bg);-webkit-font-smoothing:antialiased}
 button{font-family:inherit;font-size:inherit;color:inherit;background:none;border:0;cursor:pointer}
-input,select,textarea{font-family:inherit;font-size:16px;color:var(--tx-1)}
+input,select,textarea{font-family:inherit;font-size:18px;color:var(--tx-1)}
 svg{display:block;flex-shrink:0}
 .hidden{display:none!important}
 
@@ -59,9 +62,9 @@ svg{display:block;flex-shrink:0}
 .brand img{height:46px;margin:0 -4px}
 .brand span{font-size:24px;line-height:32px;font-weight:700;letter-spacing:.2px;color:var(--tx-1)}
 .header-right{margin-left:auto;display:flex;align-items:center;gap:28px}
-.plant{display:flex;align-items:center;gap:10px;color:var(--tx-2)}
+.plant{display:flex;align-items:center;gap:10px;color:var(--tx-3)}
 .select-wrap{position:relative;display:inline-flex}
-.select-wrap select{appearance:none;-webkit-appearance:none;height:40px;border:1px solid var(--bd-3);border-radius:var(--radius);background:var(--sf-primary);padding:0 40px 0 14px;cursor:pointer;outline:none;width:100%}
+.select-wrap select{appearance:none;-webkit-appearance:none;height:40px;border:.5px solid var(--bd-input);border-radius:var(--radius);background:var(--sf-primary);padding:0 40px 0 14px;cursor:pointer;outline:none;width:100%}
 .select-wrap select:focus{border-color:var(--bd-theme)}
 .select-wrap .chev{position:absolute;right:12px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--tx-4)}
 .plant .select-wrap{width:180px}
@@ -72,9 +75,9 @@ svg{display:block;flex-shrink:0}
 /* ================= Primary tabs ================= */
 .tabbar{height:62px;background:var(--sf-bg);border-bottom:1px solid var(--bd-4);display:flex;align-items:stretch;padding:0 24px;gap:8px}
 .ptabs{display:flex;gap:8px;align-items:stretch}
-.ptab{padding:0 10px;flex-shrink:0;white-space:nowrap;color:var(--tx-4);font-size:16px;font-weight:500;position:relative}
+.ptab{padding:0 10px;flex-shrink:0;white-space:nowrap;color:var(--tx-4);font-size:18px;font-weight:500;position:relative}
 .ptab:hover{color:var(--tx-2)}
-.ptab.active{color:var(--tx-1)}
+.ptab.active{color:var(--tx-2)}
 .ptab.active::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--tx-theme)}
 .tab-actions{margin-left:auto;display:flex;align-items:center;gap:28px}
 .act{display:inline-flex;align-items:center;gap:6px;color:var(--tx-theme);font-weight:600;font-size:16px;line-height:24px;white-space:nowrap;padding:4px 2px;border-radius:6px}
@@ -88,7 +91,7 @@ svg{display:block;flex-shrink:0}
 .subbar{height:62px;background:var(--sf-bg);border-bottom:1px solid var(--bd-4);display:flex;align-items:center;padding:0 24px;gap:14px}
 .subbar .back{width:28px;height:28px;display:grid;place-items:center;color:var(--tx-1);border-radius:6px}
 .subbar .back:hover{background:var(--ln-std-hover)}
-.subbar .title{font-size:18px;font-weight:600;letter-spacing:.2px}
+.subbar .title{font-size:18px;color:var(--tx-1);font-weight:600;letter-spacing:.2px}
 .subbar .right{margin-left:auto;display:flex;gap:12px}
 
 /* ================= Layout ================= */
@@ -97,7 +100,7 @@ svg{display:block;flex-shrink:0}
 .page{padding:24px}
 .page.narrow{padding:40px 88px}
 .row-between{display:flex;align-items:center;justify-content:space-between;gap:16px}
-.panel{background:var(--sf-primary);border:1px solid var(--bd-3);border-radius:12px;overflow:hidden}
+.panel{background:var(--sf-primary);border:1px solid var(--bd-table);border-radius:12px;overflow:hidden}
 
 /* ================= Buttons ================= */
 .btn{height:40px;padding:0 16px;border-radius:var(--radius);font-weight:700;font-size:16px;color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:6px;box-shadow:inset 0 -2px 0 rgba(0,0,0,.12),0 2px 4px rgba(0,0,0,.08);transition:filter .12s}
@@ -116,15 +119,15 @@ svg{display:block;flex-shrink:0}
 .icon-btn:disabled{color:var(--tx-dis);cursor:not-allowed;background:none}
 
 /* ================= Segmented filter ================= */
-.seg{display:inline-flex;background:var(--sf-secondary);border-radius:24px;padding:4px;gap:2px}
+.seg{display:inline-flex;background:var(--sf-th-a);border-radius:24px;padding:4px;gap:2px}
 .seg button{height:36px;padding:0 13px;border-radius:18px;color:var(--tx-3);font-size:16px;font-weight:500;white-space:nowrap}
 .seg button:hover{color:var(--tx-1)}
 .seg button.active{background:var(--sf-primary);color:var(--tx-theme);font-weight:700;box-shadow:var(--sh-soft)}
 
 /* ================= Inputs ================= */
-.inp{height:40px;border:1px solid var(--bd-3);border-radius:var(--radius);padding:0 14px;background:var(--sf-primary);outline:none;width:100%}
+.inp{height:40px;border:.5px solid var(--bd-input);border-radius:var(--radius);padding:0 14px;background:var(--sf-primary);outline:none;width:100%}
 .inp:focus{border-color:var(--bd-theme)}
-.inp::placeholder{color:var(--tx-4)}
+.inp::placeholder{color:var(--tx-3)}
 .inp.err{border-color:var(--error)}
 .inp-suffix{position:relative}
 .inp-suffix .inp{padding-right:36px}
@@ -136,7 +139,7 @@ svg{display:block;flex-shrink:0}
 .inp-trail .inp{padding-right:38px}
 .inp-trail{position:relative}
 .chk{appearance:none;-webkit-appearance:none;width:20px;height:20px;border:1.5px solid var(--bd-1);border-radius:4px;background:#fff;cursor:pointer;display:inline-block;position:relative;vertical-align:middle;flex-shrink:0;margin:0}
-.chk:checked,.chk:indeterminate{background:var(--ln-filled-hover);border-color:var(--ln-filled-hover)}
+.chk:checked,.chk:indeterminate{background:var(--ln-filled);border-color:var(--ln-filled)}
 .chk:checked::after{content:'';position:absolute;left:50%;top:45%;width:9px;height:5px;border:2px solid #fff;border-top:0;border-right:0;transform:translate(-50%,-50%) rotate(-45deg)}
 .chk:indeterminate::after{content:'';position:absolute;left:50%;top:50%;width:10px;height:2px;background:#fff;border-radius:1px;transform:translate(-50%,-50%)}
 .radio{display:inline-flex;align-items:center;gap:6px;cursor:pointer;margin-right:14px;white-space:nowrap}
@@ -150,13 +153,13 @@ table.mt th{white-space:nowrap}
 
 /* stepper */
 .stepper{display:inline-flex;align-items:center;border:1px solid var(--bd-1);border-radius:6px;height:32px;background:#fff}
-.stepper button{width:30px;height:100%;display:grid;place-items:center;color:var(--tx-1)}
+.stepper button{width:30px;height:100%;display:grid;place-items:center;color:var(--tx-2)}
 .stepper button:disabled{color:var(--tx-dis);cursor:not-allowed}
 .stepper input{width:40px;height:100%;border:0;border-left:1px solid var(--bd-1);border-right:1px solid var(--bd-1);text-align:center;outline:none;font-size:18px;padding:0 2px}
 .stepper input.wide{width:52px}
 
 /* ================= Status pills ================= */
-.pill{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 9px;border-radius:6px;font-weight:600;font-size:16px;white-space:nowrap}
+.pill{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 8px;border-radius:6px;font-weight:500;font-size:18px;white-space:nowrap}
 .pill::before{content:'';width:5px;height:5px;border-radius:50%;background:currentColor}
 .pill.info{background:var(--info-lt);color:var(--tx-1)}.pill.info::before{background:var(--info)}
 .pill.success{background:var(--success-lt);color:var(--tx-1)}.pill.success::before{background:var(--success)}
@@ -169,11 +172,11 @@ table.mt th{white-space:nowrap}
 
 /* ================= Tables ================= */
 .tscroll{overflow-x:auto}
-table.grid{width:100%;border-collapse:collapse;font-size:16px}
-table.grid th{background:var(--sf-th);color:var(--tx-2);font-weight:500;text-align:left;height:48px;padding:0 12px;white-space:nowrap;border-bottom:1px solid var(--bd-3)}
-table.grid td{height:48px;padding:0 12px;border-bottom:1px solid var(--bd-3);white-space:nowrap;color:var(--tx-1)}
+table.grid{width:100%;border-collapse:collapse;font-size:18px}
+table.grid th{background:var(--sf-th-a);color:var(--tx-2);font-weight:500;text-align:left;height:44px;padding:0 12px;white-space:nowrap;border-bottom:1px solid var(--bd-table)}
+table.grid td{height:44px;padding:0 12px;border-bottom:1px solid var(--bd-table);white-space:nowrap;color:var(--tx-1)}
 table.grid tbody tr.main:nth-of-type(even) td,table.grid.zebra tbody tr:nth-child(even) td{background:var(--sf-theme)}
-table.grid.lines td+td,table.grid.lines th+th{border-left:1px solid var(--bd-3)}
+table.grid.lines td+td,table.grid.lines th+th{border-left:1px solid var(--bd-table)}
 table.grid tr.sub td{background:var(--sf-bg)!important;color:var(--tx-1)}
 table.grid tr.subhead td{background:var(--sf-bg)!important;color:var(--tx-2)}
 .th-tools{display:inline-flex;align-items:center;gap:6px;color:var(--tx-4);vertical-align:middle}
@@ -186,7 +189,7 @@ table.grid tr.subhead td{background:var(--sf-bg)!important;color:var(--tx-2)}
 .truncate{max-width:150px;overflow:hidden;text-overflow:ellipsis;display:inline-block;vertical-align:middle}
 .row-acts{display:inline-flex;align-items:center;gap:10px}
 .row-acts .sep{width:1px;height:14px;background:var(--bd-1)}
-.lnk{display:inline-flex;align-items:center;gap:4px;color:var(--tx-theme);font-weight:500}
+.lnk{display:inline-flex;align-items:center;gap:4px;color:var(--ln-filled);font-weight:500}
 .lnk:hover{color:var(--ln-filled-pressed)}
 .lnk.danger{color:var(--error-em)}
 .thumb{width:40px;height:40px;border-radius:6px;object-fit:contain;background:#fff}
@@ -195,7 +198,7 @@ table.grid tr.subhead td{background:var(--sf-bg)!important;color:var(--tx-2)}
 /* pagination */
 .pager{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;gap:16px;color:var(--tx-2)}
 .pages{display:flex;align-items:center;gap:6px}
-.pages button{min-width:26px;height:26px;border-radius:50%;color:var(--tx-2);font-size:16px}
+.pages button{min-width:26px;height:26px;border-radius:50%;color:var(--tx-2);font-size:18px}
 .pages button.active{border:1.5px solid var(--ln-filled);color:var(--tx-theme)}
 .pages button.nav{color:var(--tx-4)}
 .pages button:not(.active):not(:disabled):hover{background:var(--ln-std-hover)}
@@ -206,7 +209,7 @@ table.grid tr.subhead td{background:var(--sf-bg)!important;color:var(--tx-2)}
 
 /* ================= Toast ================= */
 #toasts{position:fixed;top:70px;left:50%;transform:translateX(-50%);z-index:300;display:flex;flex-direction:column;align-items:center;gap:12px;pointer-events:none}
-.toast{display:flex;align-items:center;gap:14px;background:var(--sf-theme);border-radius:10px;padding:13px 22px 13px 16px;box-shadow:var(--sh-elevated);font-size:16px;color:var(--tx-1);animation:tIn .2s ease-out}
+.toast{display:flex;align-items:center;gap:14px;background:var(--sf-theme);border-radius:10px;padding:13px 22px 13px 16px;box-shadow:var(--sh-elevated);font-size:18px;color:var(--tx-1);animation:tIn .2s ease-out}
 .toast .ti{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#fff}
 .toast.success .ti{background:var(--success)}
 .toast.warning .ti{background:var(--warning)}
@@ -218,7 +221,7 @@ table.grid tr.subhead td{background:var(--sf-bg)!important;color:var(--tx-2)}
 /* ================= Popconfirm ================= */
 .popc{position:absolute;z-index:250;background:var(--sf-theme);border-radius:12px;box-shadow:var(--sh-elevated);padding:22px 18px 18px;min-width:240px;max-width:300px;animation:tIn .15s ease-out}
 .popc::before{content:'';position:absolute;top:-9px;right:var(--arrow,24px);border:10px solid transparent;border-top:0;border-bottom-color:var(--sf-theme)}
-.popc .msg{display:flex;gap:12px;align-items:flex-start;font-size:17px;line-height:26px;color:var(--tx-2);font-weight:500;margin-bottom:16px}
+.popc .msg{display:flex;gap:12px;align-items:flex-start;font-size:18px;line-height:26px;color:var(--tx-2);font-weight:500;margin-bottom:16px}
 .popc .msg .ic{width:22px;height:22px;border-radius:50%;background:var(--error);color:#fff;display:grid;place-items:center;margin-top:2px;flex-shrink:0}
 .popc .msg .ic.q{background:none;color:var(--tx-theme)}
 .popc .btns{display:flex;justify-content:flex-end;gap:12px}
@@ -226,32 +229,33 @@ table.grid tr.subhead td{background:var(--sf-bg)!important;color:var(--tx-2)}
 /* ================= Modal ================= */
 .modal-mask{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-start;justify-content:center;z-index:200;overflow:auto;padding:110px 20px 60px}
 .modal-mask.open{display:flex}
-.modal{width:860px;max-width:100%;background:var(--sf-theme);border-radius:12px;box-shadow:var(--sh-elevated);overflow:hidden;animation:tIn .18s ease-out}
+.modal{width:800px;max-width:100%;background:var(--sf-theme);border-radius:12px;box-shadow:var(--sh-elevated);overflow:hidden;animation:tIn .18s ease-out}
 .modal.sm{width:560px}
 .modal-head{height:60px;background:var(--sf-primary);display:flex;align-items:center;padding:0 16px 0 24px;gap:12px;border-bottom:1px solid var(--bd-4)}
 .modal-head h3{font-size:18px;font-weight:700;margin-right:auto}
 .modal-body>*{flex-shrink:0}
 .modal-body{padding:20px;display:flex;flex-direction:column;gap:20px;max-height:calc(100vh - 230px);overflow:auto}
-.sect{border:1px solid var(--bd-3);border-radius:10px;overflow:hidden;background:#fff}
+.sect{border:1px solid var(--bd-table);border-radius:10px;overflow:hidden;background:#fff}
 .sect-h{background:var(--bd-theme);padding:10px 12px;color: var(--tx-inv);font-size:18px;font-weight:600}
 .kv{display:grid;grid-template-columns:140px 1fr 140px 1fr}
-.kv>div{min-height:46px;display:flex;align-items:center;padding:3px 12px;border-bottom:1px solid var(--bd-3);overflow:hidden}
-.kv>.k{background:var(--sf-th);color:var(--tx-3);justify-content:center;border-right:1px solid var(--bd-3);white-space:nowrap}
-.kv>.v{border-right:1px solid var(--bd-3);min-width:0}
+.kv>div{min-height:40px;display:flex;align-items:center;padding:3px 12px;border-bottom:1px solid var(--bd-table);overflow:hidden}
+.kv>.k{background:var(--sf-secondary);color:var(--tx-2);justify-content:center;border-right:1px solid var(--bd-table);white-space:nowrap}
+.kv>.v{border-right:1px solid var(--bd-table);min-width:0}
 .kv>.v:last-child,.kv>.v.full{border-right:0}
 .kv>.v.full{grid-column:span 3}
 .kv>.v.alt{background:var(--sf-theme)}
 .kv>.v .ell{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.kv>.v.pad0{padding:4px 8px}
-.kv .inp,.kv .select-wrap select{height:38px}
+.kv>.v.pad0{padding:3px 8px;min-height:48px}
+.kv .inp,.kv .select-wrap select{height:42px}
 .kv>.v.img{min-height:104px}
 table.mt{width:100%;border-collapse:collapse}
-table.mt th{background:var(--sf-th);color:var(--tx-2);font-weight:500;text-align:left;height:44px;padding:0 12px;border-bottom:1px solid var(--bd-3)}
-table.mt td{height:50px;padding:0 12px;border-bottom:1px solid var(--bd-3)}
-table.mt td+td,table.mt th+th{border-left:1px solid var(--bd-3)}
+table.mt th{background:var(--sf-th-a);color:var(--tx-2);font-weight:500;text-align:left;height:40px;padding:0 12px;border-bottom:1px solid var(--bd-table)}
+table.mt td{height:40px;padding:0 12px;border-bottom:1px solid var(--bd-table)}
+table.mt td.pad0{height:48px}
+table.mt td+td,table.mt th+th{border-left:1px solid var(--bd-table)}
 table.mt tbody tr:nth-child(even) td{background:var(--sf-theme)}
 table.mt td.pad0{padding:0 8px}
-.add-row{background:var(--sf-secondary);padding:10px 14px;display:flex;align-items:center;gap:14px}
+.add-row{background:var(--sf-th-a);padding:11px 14px;display:flex;align-items:center;gap:14px}
 .add-row .lnk{font-weight:500}
 .add-row .vsep{width:1px;height:18px;background:var(--bd-1)}
 .upload-box{width:94px;height:94px;border:1px dashed var(--bd-1);border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--tx-3);font-size:14px;cursor:pointer;background:var(--sf-bg);position:relative;overflow:hidden}
@@ -260,80 +264,101 @@ table.mt td.pad0{padding:0 8px}
 .upload-box:hover .x{display:grid}
 .upload-sm{width:36px;height:36px;font-size:16px}
 .upload-sm .x{width:18px;height:18px;top:-2px;right:-2px}
-.dropzone{border:1.5px dashed var(--bd-3);border-radius:6px;background:var(--sf-bg);height:142px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--tx-3);cursor:pointer}
+.dropzone{border:1.5px dashed var(--bd-1);border-radius:6px;background:var(--sf-bg);height:142px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--tx-3);cursor:pointer}
 .dropzone.drag{border-color:var(--bd-theme);background:var(--sf-secondary)}
 .file-chip{display:flex;align-items:center;gap:8px;color:var(--tx-1);padding:2px 4px}
 .file-chip .sp{margin-left:auto;display:flex;gap:6px}
 
 /* ================= 01 領用申請 ================= */
 .apply-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:22px}
-.apply-head .sub{color:var(--tx-3);margin-top:4px}
+.apply-head .sub{color:var(--tx-3);margin-top:4px;font-size:18px}
 .apply-wrap{display:grid;grid-template-columns:200px 1fr;gap:8px;align-items:stretch;min-height:780px}
-.cat-panel{background:#fff;border:1px solid var(--bd-3);border-radius:12px;padding:20px 0}
+.cat-panel{background:var(--sf-bg);border:1px solid var(--bd-1);border-radius:12px;padding:20px 0}
 /* 品項目錄（樹狀：主類別 → 子類別） */
-.tree-row{display:flex;align-items:center;width:100%;height:40px;color:var(--tx-2);text-align:left;font-size:16px}
+.tree-row{display:flex;align-items:center;width:100%;height:40px;color:var(--tx-3);text-align:left;font-size:18px}
 .tree-row:hover{background:var(--ln-std-hover)}
-.tree-row.active{background:var(--sf-secondary);color:var(--tx-1);font-weight:600}
-.tree-row.all{padding-left:24px;color:var(--tx-1)}
+.tree-row.active{background:var(--sf-secondary);color:var(--tx-theme);font-weight:600}
+.tree-row.all{padding-left:24px}
 .tree-row .tw{width:24px;height:24px;margin-left:16px;margin-right:6px;display:grid;place-items:center;color:var(--tx-3);border-radius:6px;flex-shrink:0;transition:transform .15s}
 .tree-row .tw:hover{background:var(--ln-tonal-hover)}
 .tree-row .tw.closed{transform:rotate(-90deg)}
 .tree-row.sub{padding-left:46px}
 .tree-row .lb{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:12px}
 .cat-chips{display:none}
-.prod-panel{background:var(--sf-theme);border:1px solid var(--bd-3);border-radius:12px;padding:12px 16px 20px}
+.prod-panel{background:var(--sf-theme);border:1px solid var(--bd-1);border-radius:12px;padding:12px 16px 20px}
 .prod-tools{display:flex;align-items:center;gap:16px;margin-bottom:12px}
 .prod-tools .cnt{color:var(--tx-3);font-size:18px}
+.prod-tools .act{font-size:16px}
 .prod-tools .inp-icon{width:200px}
-.prod-tools .inp{height:38px;border-color:var(--bd-4)}
+.prod-tools .inp{height:38px}
 .prod-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-.pcard{background:#fff;border:1px solid var(--bd-3);border-radius:10px;padding:8px 8px 16px}
+.pcard{background:#fff;border:1px solid var(--bd-1);border-radius:10px;padding:8px 8px 16px}
 .pcard .img{height:96px;border-radius:6px;background:var(--sf-secondary);display:grid;place-items:center;overflow:hidden}
 .pcard .img.has{background:#fff}
 .pcard .img img{max-height:96px;max-width:100%}
 .pcard h4{font-size:18px;font-weight:600;margin:16px 8px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pcard .code{color:var(--tx-2);padding:0 8px;font-size:14px}
+.pcard .code{color:var(--tx-1);padding:0 8px;font-size:14px;line-height:20px}
 .pcard .stock{color:var(--tx-3);padding:0 8px;margin-top:12px}
 .pcard .foot{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:20px}
-.cart-add{width:32px;height:32px;border-radius:8px;background:var(--sf-secondary);color:var(--tx-theme);display:grid;place-items:center}
-.cart-add:hover{background:var(--ln-tonal-pressed)}
+.cart-add{width:32px;height:32px;border-radius:8px;background:var(--ln-tonal);color:var(--tx-theme);display:grid;place-items:center}
+.cart-add:hover{background:var(--ln-tonal-hover)}
 .cart-add:disabled{opacity:.5;cursor:not-allowed}
 .empty{padding:60px 0;text-align:center;color:var(--tx-4)}
 
 /* cart */
-.cart-wrap{display:grid;grid-template-columns:1fr 340px;gap:16px;padding:0 24px 24px;align-items:start}
-.cart-top{display:flex;justify-content:space-between;align-items:center;height:72px;color:var(--tx-3)}
-.cart-table{border:1px solid var(--bd-3);border-radius:12px;overflow:hidden;background:#fff}
-.cart-table table{width:100%;border-collapse:collapse}
-.cart-table th{background:var(--sf-th);height:48px;text-align:left;color:var(--tx-2);font-weight:500;padding:0 14px}
-.cart-table td{height:64px;border-top:1px solid var(--bd-3);padding:0 14px}
-.cart-table .nm{font-size:17px}
-.cart-table .cd{color:var(--tx-2);font-size:14px;line-height:18px}
-.side{background:#fff;border:1px solid var(--bd-3);border-radius:14px;margin-top:18px;overflow:hidden}
-.side h3{font-size:18px;font-weight:600;padding:14px 22px;border-bottom:1px solid var(--bd-4)}
-.side .body{padding:12px 14px}
-.side .kv2{display:grid;grid-template-columns:88px 1fr;border:1px solid var(--bd-3);border-radius:6px;overflow:hidden}
-.side .kv2>div{height:40px;display:flex;align-items:center;padding:0 10px;border-bottom:1px solid var(--bd-3)}
+.cart-wrap{display:grid;grid-template-columns:1fr 322px;gap:15px;padding:0 23px 24px 24px;align-items:start}
+.cart-top{display:flex;justify-content:space-between;align-items:center;height:58px;color:var(--tx-3)}
+.cart-top .act{font-size:18px;font-weight:500}
+.cart-table{border:1px solid var(--bd-table);border-radius:12px;overflow:hidden;background:#fff}
+.cart-table table{width:100%;border-collapse:collapse;table-layout:fixed}
+.cart-table th{background:var(--sf-th-a);height:44px;text-align:left;color:var(--tx-2);font-weight:500;padding:0 12px}
+.cart-table td{height:64px;border-top:1px solid var(--bd-table);padding:0 12px}
+.cart-table tbody tr:nth-child(even) td{background:var(--sf-theme)}
+.cart-table .c-chk{width:44px;padding:0;text-align:center}
+.cart-table .c-idx{width:48px;padding:0;text-align:center}
+.cart-table td.c-idx{color:var(--tx-1)}
+.cart-table .c-img{width:72px;padding:0 10px}
+.cart-table th.c-img{padding:0 12px;overflow:visible;white-space:nowrap}
+.cart-table .c-qty{width:160px}
+.cart-table .c-del{width:40px;padding:0;text-align:center}
+.cart-table .c-del .icon-btn{margin:auto}
+.cart-table .thumb,.cart-table .thumb-ph{width:52px;height:52px;display:block}
+.cart-table .nm{font-size:18px;line-height:26px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cart-table .cd{color:var(--tx-1);font-size:14px;line-height:20px}
+.cart-table .stepper{height:28px}
+.cart-table .stepper button{width:28px;color:var(--tx-2)}
+.cart-table .stepper button svg{width:20px;height:20px}
+.cart-table .stepper button:disabled{color:var(--tx-dis)}
+.cart-table .stepper input{width:40px;font-size:18px}
+.cart-table .stepper input.wide{width:48px}
+.side{background:#fff;border:1px solid var(--bd-1);border-radius:12px;margin-top:9px;overflow:hidden}
+.side h3{height:52px;display:flex;align-items:center;font-size:18px;font-weight:500;color:var(--tx-2);background:var(--sf-th-a);padding:0 22px}
+.side .body{padding:11px 11px 20px}
+.side .kv2{display:grid;grid-template-columns:80px 1fr;border:1px solid var(--bd-table);border-radius:6px;overflow:hidden}
+.side .kv2>div{height:36px;display:flex;align-items:center;padding:0 12px;border-bottom:1px solid var(--bd-table)}
 .side .kv2>div:nth-last-child(-n+2){border-bottom:0}
-.side .kv2 .k{background:var(--sf-th);color:var(--tx-3);font-weight:500}
-.field{padding:8px 10px}
-.field label{display:block;color:var(--tx-3);margin-bottom:8px}
+.side .kv2 .k{background:var(--sf-secondary);color:var(--tx-2);font-weight:500;white-space:nowrap;justify-content:center;padding:0 4px;border-right:1px solid var(--bd-table)}
+.field{padding:0 8px;margin-top:13px;display:flow-root}
+.side .kv2+.field{margin-top:20px}
+.field label{display:block;color:var(--tx-3);font-weight:500;line-height:26px;padding-left:9px;margin-bottom:4px}
 .field label .req{color:var(--error-em)}
-.field .ro{color:var(--tx-1)}
-.side .hr{height:1px;background:var(--bd-4);margin:12px -14px}
+.field .ro{color:var(--tx-1);line-height:26px;padding-left:9px;margin:10px 0 9px}
+.side .field .inp,.side .field .select-wrap select{height:48px;padding-left:12px}
+.side .hr{height:1px;background:var(--sf-secondary);margin:19px 0 19px}
 .side .foot{padding:12px 14px 14px;border-top:1px solid var(--bd-4)}
 
 /* myreq */
-.sec-title{color:var(--tx-2);font-size:18px;font-weight:500;margin:0 10px 16px}
+.sec-title{color:var(--tx-3);font-size:18px;font-weight:500;margin:0 10px 16px}
 .req-cards{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:28px}
-.rcard{width:340px;background:#fff;border:1px solid var(--bd-3);border-radius:12px;cursor:pointer;transition:box-shadow .15s}
+.rcard{width:306px;background:#fff;border:1px solid var(--bd-1);border-radius:12px;cursor:pointer;transition:box-shadow .15s}
 .rcard:hover{box-shadow:var(--sh-casted)}
 .rcard .top{padding:14px 26px 12px}
 .rcard .no{color:var(--tx-3);font-size:14px}
 .rcard .items{font-size:18px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:4px 0}
 .rcard .when{color:var(--tx-2);font-size:14px}
+.rcard .no{color:var(--tx-3)}
 .rcard .acts{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--bd-4);height:52px;margin:0 10px}
-.rcard .acts button{display:flex;align-items:center;justify-content:center;gap:6px;font-weight:600;font-size:17px}
+.rcard .acts button{display:flex;align-items:center;justify-content:center;gap:6px;font-weight:600;font-size:16px}
 .rcard .acts .e{color:var(--tx-theme)}
 .rcard .acts .c{color:var(--tx-2)}
 .rcard .acts button:hover{opacity:.75}
@@ -341,7 +366,7 @@ table.mt td.pad0{padding:0 8px}
 /* inventory */
 .inv-top{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:16px;border-bottom:1px solid var(--bd-4);margin-bottom:16px}
 .stats{display:flex;gap:8px}
-.stat{width:166px;height:84px;background:var(--sf-theme);border:1px solid var(--bd-3);border-radius:10px;padding:12px 16px}
+.stat{width:162px;height:86px;background:var(--sf-theme);border:1px solid var(--bd-1);border-radius:10px;padding:12px 16px}
 .stat .l{color:var(--tx-2)}
 .stat .n{color:var(--tx-theme);font-size:18px;font-weight:500;margin-top:6px}
 .stat .n.bad{color:var(--error-em)}
@@ -489,6 +514,9 @@ table.mt td.pad0{padding:0 8px}
   .cart-table th,.cart-table td{padding:0 8px}
   .cart-table .nm{font-size:15px;line-height:20px;white-space:normal}
   .cart-table .thumb,.cart-table .thumb-ph{width:36px;height:36px}
+  .cart-table .c-img{width:56px;padding:0 10px 0 0}
+  .cart-table .c-qty{width:124px;padding:0 4px}
+  .cart-table .c-idx{width:32px}
   .stat{padding:10px 12px}
   .stat .l{font-size:14px}
   .header-right{gap:10px}
@@ -520,7 +548,7 @@ table.mt td.pad0{padding:0 8px}
 table.mt.cat-tree td+td,table.mt.cat-tree th+th{border-left:0}
 table.mt.cat-tree tbody tr td{background:#fff}
 table.mt.cat-tree tbody tr.c-sub td,table.mt.cat-tree tbody tr.c-add td{background:var(--sf-bg)}
-table.mt.cat-tree tbody tr.c-main:not(:first-child) td{border-top:1px solid var(--bd-1)}
+table.mt.cat-tree tbody tr.c-main:not(:first-child) td{border-top:1px solid var(--bd-table)}
 table.mt.cat-tree tr.c-add td{height:46px}
 table.mt.cat-tree .expander{border:1px solid var(--bd-3);background:#fff;border-radius:4px;width:24px;height:24px}
 table.mt.cat-tree .ro{padding:0 6px}
@@ -592,7 +620,7 @@ table.mt.cat-tree .code-inp{text-transform:uppercase}
         <button class="act danger" id="btnClearCart" onclick="askClearCart(this)"><span data-ic="trash"></span>清空購物車</button></div>
       <div class="cart-table">
         <table>
-          <thead><tr><th style="width:56px"><input type="checkbox" class="chk" id="cartAll" onchange="cartToggleAll(this.checked)"></th><th style="width:50px" class="m-hide"></th><th style="width:64px;padding-right:0" class="m-thumb">品項</th><th><span class="m-show">品項</span></th><th style="width:1%"></th><th style="width:60px"></th></tr></thead>
+          <thead><tr><th class="c-chk"><input type="checkbox" class="chk" id="cartAll" onchange="cartToggleAll(this.checked)"></th><th class="c-idx m-hide"></th><th class="c-img m-thumb">品項</th><th><span class="m-show">品項</span></th><th class="c-qty"></th><th class="c-del"></th></tr></thead>
           <tbody id="cartBody"></tbody>
         </table>
         <div class="empty hidden" id="cartEmpty">購物車是空的</div>
@@ -602,7 +630,7 @@ table.mt.cat-tree .code-inp{text-transform:uppercase}
       <h3>申請資訊</h3>
       <div class="body">
         <div class="kv2"><div class="k">填單日期</div><div>2026/01/20 (三) 15:26</div><div class="k">填單人員</div><div>10011275-黃維興</div></div>
-        <div class="field" style="margin-top:8px"><label><span class="req">*</span>申請領用日期</label><div class="select-wrap" style="width:100%"><select id="caDate"></select><span class="chev" data-ic="chev"></span></div></div>
+        <div class="field"><label><span class="req">*</span>申請領用日期</label><div class="select-wrap" style="width:100%"><select id="caDate"></select><span class="chev" data-ic="chev"></span></div></div>
         <div class="field"><label><span class="req">*</span>申請領用時段</label><div class="select-wrap" style="width:100%"><select id="caSlot"></select><span class="chev" data-ic="chev"></span></div></div>
         <div class="field"><label>申請人員</label><div class="ro">10011274-林益凡</div></div>
         <div class="field"><label>公司別</label><div class="ro">G001-大成長城企業股份有限公司</div></div>
@@ -683,7 +711,7 @@ table.mt.cat-tree .code-inp{text-transform:uppercase}
       <div class="tscroll" style="min-height:560px">
         <table class="grid lines" id="invTable"><thead><tr>
           <th style="min-width:130px"><div class="th-flex">料號<span class="th-tools"><button onclick="invSort()" data-ic="sortSm"></button></span></div></th>
-          <th>類別</th><th>子類別</th>
+          <th>主類別</th><th>子類別</th>
           <th style="min-width:180px;position:relative"><div class="th-flex">品項<span class="th-tools"><button onclick="toggleThSearch(event,'invSearchPop')" data-ic="searchSm"></button></span></div>
             <div class="th-pop hidden" id="invSearchPop"><input class="inp" id="invSearch" placeholder="搜尋品項" style="width:200px;height:34px" oninput="renderInventory()"></div></th>
           <th>目前庫存數</th><th>已領用數</th><th>安全庫存數</th><th>庫存狀態</th><th>狀態</th><th>單位</th><th>單價 (元)</th><th>動作</th><th>備註</th><th style="width:84px"></th>
@@ -699,9 +727,9 @@ table.mt.cat-tree .code-inp{text-transform:uppercase}
   <div class="page">
     <div class="panel">
       <div class="tscroll">
-        <table class="grid lines"><thead><tr><th style="width:44px"></th><th>類別</th><th>子類別</th><th>料號</th><th>品項</th><th>圖片</th><th>單位</th><th>目前庫存數</th><th>安全庫存數</th><th>單價</th><th>狀態</th><th>備註</th><th style="width:50px"></th></tr></thead><tbody id="addBody"></tbody></table>
+        <table class="grid lines"><thead><tr><th style="width:44px"></th><th>主類別</th><th>子類別</th><th>料號</th><th>品項</th><th>圖片</th><th>單位</th><th>目前庫存數</th><th>安全庫存數</th><th>單價</th><th>狀態</th><th>備註</th><th style="width:50px"></th></tr></thead><tbody id="addBody"></tbody></table>
       </div>
-      <div class="add-row"><button class="lnk" onclick="addItemRow()"><span data-ic="plus"></span>品項</button><span class="vsep"></span><button class="lnk">批量匯入</button></div>
+      <div class="add-row"><button class="lnk" onclick="addItemRow()"><span data-ic="plus"></span>品項</button></div>
     </div>
   </div>
 </section>
@@ -711,7 +739,7 @@ table.mt.cat-tree .code-inp{text-transform:uppercase}
   <div class="page">
     <div class="panel">
       <div class="tscroll">
-        <table class="grid lines"><thead><tr><th style="width:44px"></th><th>料號</th><th>類別</th><th>子類別</th><th>品項</th><th>圖片</th><th>原庫存數</th><th>異動後庫存</th><th>原單價 (元)</th><th>異動後單價</th><th>異動原因</th><th style="width:50px"></th></tr></thead><tbody id="adjBody"></tbody></table>
+        <table class="grid lines"><thead><tr><th style="width:44px"></th><th>料號</th><th>主類別</th><th>子類別</th><th>品項</th><th>圖片</th><th>原庫存數</th><th>異動後庫存</th><th>原單價 (元)</th><th>異動後單價</th><th>異動原因</th><th style="width:50px"></th></tr></thead><tbody id="adjBody"></tbody></table>
       </div>
     </div>
   </div>
@@ -883,8 +911,8 @@ const IC={
   searchSm:S('<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>',16),
   sort:S('<path d="M8 4v16M4 16l4 4M16 20V4M20 8l-4-4"/>',16),
   sortSm:S('<path d="M8 10l4-4 4 4M8 14l4 4 4-4"/>',14,2),
-  trash:S('<path d="M4 7h16M9.5 7V5h5v2M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/>',18),
-  pencil:S('<path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/>',18),
+  trash:S('<path d="M4 6.5h16M9 6.5V5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5v1.5M6 6.5l.85 12.1A2 2 0 0 0 8.85 20.5h6.3a2 2 0 0 0 2-1.9L18 6.5M10 10.5v6M14 10.5v6"/>',22,1.5),
+  pencil:S('<path d="M4.5 19.5l.9-4.2L15.6 5.1a2 2 0 0 1 2.83 0l.47.47a2 2 0 0 1 0 2.83L8.7 18.6z"/><path d="M13.8 6.9l3.3 3.3"/>',22,1.5),
   plus:S('<path d="M12 5v14M5 12h14"/>',18),
   check:S('<path d="M5 12.5l4.5 4.5L19 7.5"/>',18),
   undo:S('<path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',18),
@@ -929,22 +957,12 @@ let SLOTS=[{from:'08:00',to:'10:00',days:[2,4]},{from:'11:00',to:'14:00',days:[1
 const DATES=['2026/01/21 (四)','2026/01/22 (五)','2026/01/26 (一)','2026/01/27 (二)'];
 const WEEK=['星期一','星期二','星期三','星期四','星期五'];
 
-/* 領用申請品項（顯示分類為使用者端分類） */
-const PRODUCTS=[
-  {sku:'STAPEN0001',name:'原子筆 (藍) 0.5mm',code:'PEN',cat:'書寫',stock:120,img:IMG_PEN,unit:'支'},
-  {sku:'STAPEN0002',name:'原子筆 (紅) 0.5mm',code:'PEN',cat:'書寫',stock:120,img:IMG_PEN,unit:'支'},
-  {sku:'STAPEN0003',name:'原子筆 (黑) 0.5mm',code:'PEN',cat:'書寫',stock:0,img:IMG_PEN,unit:'支'},
-  {sku:'STAPCL0001',name:'自動鉛筆 2B',code:'PCL',cat:'書寫',stock:120,unit:'支',img:IMG('PEN0007')},
-  {sku:'STAERS0001',name:'橡皮擦',code:'ERS',cat:'書寫',stock:120,unit:'個',img:IMG('PEN0008')},
-  {sku:'STAHLT0001',name:'螢光筆(黃)',code:'HLT',cat:'書寫',stock:120,unit:'支',img:IMG('PEN0009')},
-  {sku:'PAPPRINT0001',name:'A4影印紙80磅',code:'PRINT',cat:'紙品',stock:123,unit:'包',img:IMG('PAP0001')},
-  {sku:'PAPFIL0001',name:'L型資料夾',code:'FIL',cat:'檔案收納',stock:80,unit:'個',img:IMG('FIL0001')},
-  {sku:'STABND0001',name:'訂書針 10號',code:'BND',cat:'裝訂',stock:60,unit:'盒',img:IMG('BND0001')},
-  {sku:'STACUT0001',name:'辦公剪刀',code:'CUT',cat:'裁切工具',stock:30,unit:'把',img:IMG('CUT0001')},
-  {sku:'OTHBAT0002',name:'AA電池',code:'BAT',cat:'事務耗材',stock:123,unit:'顆',img:IMG('OTH0002')},
-];
-const qtyDraft={}; PRODUCTS.forEach(p=>qtyDraft[p.sku]=p.stock>0?1:0);
-let CART=[{sku:'STAPEN0001',qty:1,on:true},{sku:'STAPEN0002',qty:120,on:false},{sku:'STAPCL0001',qty:1,on:true}];
+/* 領用申請品項：直接取自「庫存管理」的上架品項，料號／分類／庫存與其他頁面一致 */
+const shelfItems=()=>INVENTORY.filter(r=>r.shelf);
+const itemOf=sku=>INVENTORY.find(x=>x.sku===sku);
+const qtyDraft={};
+const draftOf=p=>(qtyDraft[p.sku]??=(p.stock>0?1:0));
+let CART=[{sku:'STAPEN0001',qty:1,on:true},{sku:'STAPEN0002',qty:120,on:false},{sku:'STAPEN0003',qty:1,on:true},{sku:'STAPEN0004',qty:1,on:false},{sku:'STAPEN0005',qty:1,on:false},{sku:'STAPEN0006',qty:1,on:false}];
 
 /* 我的領用 */
 let MY_ACTIVE=[
@@ -1011,7 +1029,7 @@ let CATEGORIES=[ // 主類別 → 子類別（兩層）；第一個主類別「�
 let catSeq=100;
 const catOf=name=>CATEGORIES.find(c=>c.name===name);
 const subsOf=name=>(catOf(name)||{subs:[]}).subs;
-let UNITS=[{name:'其它',fixed:true},{name:'支'},{name:'顆'},{name:'包'}];
+let UNITS=[{name:'其它',fixed:true},{name:'支'},{name:'顆'},{name:'包'},{name:'個'},{name:'盒'},{name:'把'}];
 let INVENTORY=[
  {sku:'OTHBAT0001',cat:'其它',sub:'電池',name:'AAA電池',stock:77,used:66,safe:100,shelf:false,unit:'顆',price:40,note:'-'},
  {sku:'OTHBAT0002',cat:'其它',sub:'電池',name:'AA電池',stock:123,used:66,safe:100,shelf:true,unit:'顆',price:40,note:'-',img:IMG('OTH0002')},
@@ -1023,6 +1041,12 @@ let INVENTORY=[
  {sku:'STAPEN0004',cat:'文具',sub:'原子筆',name:'藍色油性原子筆',stock:777,used:66,safe:100,shelf:true,unit:'支',price:10,note:'-',img:IMG_PEN},
  {sku:'STAPEN0005',cat:'文具',sub:'原子筆',name:'紅色油性原子筆',stock:777,used:66,safe:100,shelf:true,unit:'支',price:10,note:'-',img:IMG_PEN},
  {sku:'STAPEN0006',cat:'文具',sub:'原子筆',name:'黑色油性原子筆',stock:777,used:66,safe:100,shelf:true,unit:'支',price:10,note:'-',img:IMG_PEN},
+ {sku:'PAPFIL0001',cat:'紙品',sub:'資料夾',name:'L型資料夾',stock:180,used:20,safe:50,shelf:true,unit:'個',price:5,note:'-',img:IMG('FIL0001')},
+ {sku:'STAPCL0001',cat:'文具',sub:'鉛筆',name:'自動鉛筆 2B',stock:120,used:12,safe:50,shelf:true,unit:'支',price:25,note:'-',img:IMG('PEN0007')},
+ {sku:'STAERS0001',cat:'文具',sub:'修正用品',name:'橡皮擦',stock:120,used:8,safe:50,shelf:true,unit:'個',price:8,note:'-',img:IMG('PEN0008')},
+ {sku:'STAHLT0001',cat:'文具',sub:'螢光筆',name:'螢光筆(黃)',stock:120,used:15,safe:50,shelf:true,unit:'支',price:15,note:'-',img:IMG('PEN0009')},
+ {sku:'STABND0001',cat:'文具',sub:'裝訂用品',name:'訂書針 10號',stock:60,used:10,safe:30,shelf:true,unit:'盒',price:12,note:'-',img:IMG('BND0001')},
+ {sku:'STACUT0001',cat:'文具',sub:'剪刀',name:'辦公剪刀',stock:0,used:5,safe:10,shelf:true,unit:'把',price:45,note:'-',img:IMG('CUT0001')},
 ];
 let LOG=[
  ['OTHBAT0001','AAA電池','調整庫存',-3,'盤點調整'],['OTHBAT0002','AA電池','領用',-6],['PAPPRINT0001','A4影印紙80磅','進貨',100],['PAPPRINT0002','A4厚磅紙','領用',-6],
@@ -1121,10 +1145,7 @@ document.querySelectorAll('.ptab').forEach(t=>t.onclick=()=>go(t.dataset.screen)
 /* 品項目錄：依分類管理的主類別／子類別，品項歸屬由料號前綴（主類別代碼＋子類別代碼）判斷 */
 let applySel={main:null,sub:null},applySortDesc=true;
 const treeOpen={};
-function prodPath(p){
-  for(const c of CATEGORIES)for(const x of c.subs){const pre=c.code+x.code;if(p.sku.startsWith(pre)&&/^\d+$/.test(p.sku.slice(pre.length)))return {main:c.name,sub:x.name};}
-  return {main:null,sub:null};
-}
+function prodPath(p){return {main:p.cat||null,sub:p.sub||null};}
 function renderCats(){
   if(applySel.main&&!catOf(applySel.main))applySel={main:null,sub:null};
   if(applySel.sub&&!subsOf(applySel.main).some(x=>x.name===applySel.sub))applySel.sub=null;
@@ -1149,26 +1170,26 @@ function renderProducts(){
   renderCats();
   $('pickLoc1').textContent='領用地點：'+LOCATION;
   const kw=$('prodSearch').value.trim();
-  let list=PRODUCTS.filter(p=>{const pp=prodPath(p);return (!applySel.main||pp.main===applySel.main)&&(!applySel.sub||pp.sub===applySel.sub)&&(!kw||p.name.includes(kw));});
+  let list=shelfItems().filter(p=>{const pp=prodPath(p);return (!applySel.main||pp.main===applySel.main)&&(!applySel.sub||pp.sub===applySel.sub)&&(!kw||p.name.includes(kw));});
   list.sort((a,b)=>applySortDesc?b.stock-a.stock:a.stock-b.stock);
   if(applySel.main&&!catOf(applySel.main))applySel={main:null,sub:null};
   $('catName').textContent=applySel.sub?`${applySel.main} › ${applySel.sub}`:(applySel.main||'全部品項');$('catCount').textContent=`共 ${list.length} 項`;
   $('productGrid').innerHTML=list.length?list.map(p=>`<div class="pcard">
     <div class="img ${p.img?'has':''}">${p.img?`<img src="${p.img}" alt="">`:''}</div>
-    <h4 title="${esc(p.name)}">${esc(p.name)}</h4><div class="code">${p.code}</div>
+    <h4 title="${esc(p.name)}">${esc(p.name)}</h4><div class="code">${p.sku}</div>
     <div class="stock">${p.stock>0?'尚有庫存 '+p.stock:'暫無庫存'}</div>
-    <div class="foot">${stepperHTML(qtyDraft[p.sku],p.stock,`prodQty.bind(null,'${p.sku}')`)}<button class="cart-add" title="加入購物車" onclick="addToCart('${p.sku}')" ${p.stock<=0?'disabled':''}>${IC.cartAdd}</button></div>
+    <div class="foot">${stepperHTML(draftOf(p),p.stock,`prodQty.bind(null,'${p.sku}')`)}<button class="cart-add" title="加入購物車" onclick="addToCart('${p.sku}')" ${p.stock<=0?'disabled':''}>${IC.cartAdd}</button></div>
   </div>`).join(''):'<div class="empty" style="grid-column:1/-1">查無品項</div>';
   updateCartCount();
 }
 function prodQty(sku,d,el){
-  const p=PRODUCTS.find(x=>x.sku===sku);
-  let v=d===0?parseInt(el.value)||0:qtyDraft[sku]+d;
+  const p=itemOf(sku);
+  let v=d===0?parseInt(el.value)||0:draftOf(p)+d;
   qtyDraft[sku]=Math.max(0,Math.min(p.stock,v));
   renderProducts();
 }
 function addToCart(sku){
-  const p=PRODUCTS.find(x=>x.sku===sku),q=qtyDraft[sku];
+  const p=itemOf(sku),q=draftOf(p);
   if(!q){toast('warning','請填寫數量');return;}
   const c=CART.find(x=>x.sku===sku);
   if(c)c.qty=Math.min(p.stock,c.qty+q);else CART.push({sku,qty:q,on:true});
@@ -1185,13 +1206,14 @@ function renderCart(){
   drawCart();
 }
 function drawCart(){
-  $('cartBody').innerHTML=CART.map((c,i)=>{const p=PRODUCTS.find(x=>x.sku===c.sku);return `<tr>
-    <td><input type="checkbox" class="chk" ${c.on?'checked':''} onchange="CART[${i}].on=this.checked;drawCart()"></td>
-    <td class="m-hide">${i+1}</td>
-    <td style="width:64px" class="m-thumb">${p.img?`<img class="thumb" src="${p.img}">`:'<span class="thumb-ph"></span>'}</td>
-    <td><div class="nm">${esc(p.name)}</div><div class="cd">${p.code}</div></td>
-    <td style="text-align:right;white-space:nowrap">${stepperHTML(c.qty,p.stock,`cartQty.bind(null,${i})`)}</td>
-    <td><button class="icon-btn danger" onclick="askDelCart(${i},this)">${IC.trash}</button></td></tr>`;}).join('');
+  CART=CART.filter(c=>{const p=itemOf(c.sku);return p&&p.shelf;}); // 已刪除或下架的品項自購物車移除
+  $('cartBody').innerHTML=CART.map((c,i)=>{const p=itemOf(c.sku);return `<tr>
+    <td class="c-chk"><input type="checkbox" class="chk" ${c.on?'checked':''} onchange="CART[${i}].on=this.checked;drawCart()"></td>
+    <td class="c-idx m-hide">${i+1}</td>
+    <td class="c-img m-thumb">${p.img?`<img class="thumb" src="${p.img}">`:'<span class="thumb-ph"></span>'}</td>
+    <td><div class="nm" title="${esc(p.name)}">${esc(p.name)}</div><div class="cd">${p.sku}</div></td>
+    <td class="c-qty" style="white-space:nowrap">${stepperHTML(c.qty,p.stock,`cartQty.bind(null,${i})`)}</td>
+    <td class="c-del"><button class="icon-btn danger" onclick="askDelCart(${i},this)">${IC.trash}</button></td></tr>`;}).join('');
   $('cartEmpty').classList.toggle('hidden',CART.length>0);
   const on=CART.filter(c=>c.on);
   const all=$('cartAll');all.checked=CART.length>0&&on.length===CART.length;all.indeterminate=on.length>0&&on.length<CART.length;
@@ -1200,7 +1222,7 @@ function drawCart(){
 }
 function cartToggleAll(v){CART.forEach(c=>c.on=v);drawCart();}
 function cartQty(i,d,el){
-  const c=CART[i],p=PRODUCTS.find(x=>x.sku===c.sku);
+  const c=CART[i],p=itemOf(c.sku);
   let v=d===0?parseInt(el.value)||0:c.qty+d;
   if(v<=0){ // 數量減到 0 → 詢問是否刪除品項
     drawCart();
@@ -1218,7 +1240,7 @@ function submitCart(){
   $('caPhone').classList.remove('err');
   const no='OSR202601200'+String(10+MY_ACTIVE.length+1).padStart(2,'0');
   MY_ACTIVE.unshift({no,date:$('caDate').value,slot:$('caSlot').value,fill:'2026/01/20 (三) 15:26',tel:$('caPhone').value,note:$('caNote').value,
-    items:on.map(c=>{const p=PRODUCTS.find(x=>x.sku===c.sku);return {sku:p.sku,name:p.name,qty:c.qty,unit:p.unit};})});
+    items:on.map(c=>{const p=itemOf(c.sku);return {sku:p.sku,name:p.name,qty:c.qty,unit:p.unit};})});
   CART=CART.filter(c=>!c.on);drawCart();
   toast('success','申請成功，請在申請時段到領用地點領用物品。');
 }
@@ -1484,7 +1506,7 @@ const low=r=>r.stock<r.safe;
 function renderInventory(){
   $('invSeg').innerHTML=['全部','庫存安全','庫存不足'].map(f=>`<button class="${f===invFilter?'active':''}" onclick="invFilter='${f}';renderInventory()">${f}</button>`).join('');
   const cv=$('invCat').value;
-  $('invCat').innerHTML=`<option value="">文具類別</option>`+CATEGORIES.map(c=>`<option ${c.name===cv?'selected':''}>${c.name}</option>`).join('');
+  $('invCat').innerHTML=`<option value="">主類別</option>`+CATEGORIES.map(c=>`<option ${c.name===cv?'selected':''}>${c.name}</option>`).join('');
   if(!catOf(cv))$('invCat').value='';
   const sv=$('invSub').value,cv2=$('invCat').value;
   $('invSub').innerHTML=`<option value="">子類別</option>`+subsOf(cv2).map(x=>`<option ${x.name===sv?'selected':''}>${x.name}</option>`).join('');$('invSub').disabled=!cv2;
@@ -1505,7 +1527,7 @@ function addLog(r,op,qty,pb,pa,reason){LOG.unshift({time:'2026/01/20  '+new Date
 let rsSku='';
 function openRestock(sku){
   rsSku=sku;const r=INVENTORY.find(x=>x.sku===sku);
-  $('restockBody').innerHTML=`<div class="sect"><div class="kv">${kvHTML([['料號',r.sku],['品項',r.name],['類別',r.cat],['子類別',r.sub||'-'],['單位',r.unit],['原庫存數',r.stock],['原單價 (元)',r.price],
+  $('restockBody').innerHTML=`<div class="sect"><div class="kv">${kvHTML([['料號',r.sku],['品項',r.name],['主類別',r.cat],['子類別',r.sub||'-'],['單位',r.unit],['原庫存數',r.stock],['原單價 (元)',r.price],
       ['圖片',r.img?`<img src="${r.img}" style="width:94px;height:94px;object-fit:contain;background:#fff">`:'<span class="thumb-ph" style="width:94px;height:94px"></span>',{raw:1,full:1}]])}</div></div>
     <div class="sect"><div class="kv">
       <div class="k">進貨量</div><div class="v pad0"><input class="inp" id="rsQty" type="number" min="1" placeholder="請輸入數量" oninput="$('rsAfter').textContent=${r.stock}+(parseInt(this.value)||0)"></div>
@@ -1529,7 +1551,7 @@ function openEditItem(sku){
   edSku=sku;const r=INVENTORY.find(x=>x.sku===sku);edImg=r.img||null;
   $('edititemBody').innerHTML=`<div class="sect"><div class="kv">
     <div class="k">料號</div><div class="v full">${r.sku}</div>
-    <div class="k">類別</div><div class="v alt">${r.cat}</div><div class="k">子類別</div><div class="v alt">${r.sub||'-'}</div>
+    <div class="k">主類別</div><div class="v alt">${r.cat}</div><div class="k">子類別</div><div class="v alt">${r.sub||'-'}</div>
     <div class="k">品項</div><div class="v pad0 full"><input class="inp" id="edName" value="${esc(r.name)}"></div>
     <div class="k">單位</div><div class="v pad0">${selectHTML('edUnit',UNITS.map(u=>u.name),r.unit)}</div><div class="k">安全庫存數</div><div class="v pad0"><input class="inp" id="edSafe" type="number" value="${r.safe}"></div>
     <div class="k">單價</div><div class="v pad0 alt"><div class="inp-suffix" style="width:100%"><input class="inp" id="edPrice" type="number" value="${r.price}"><span>元</span></div></div>
@@ -1616,11 +1638,11 @@ function catToggleAll(){const open=!catDraft.every(c=>c.open);catDraft.forEach(c
 const origCat=id=>CATEGORIES.find(c=>c.id===id);
 function catInUse(c){const o=origCat(c.id);return o&&INVENTORY.some(r=>r.cat===o.name&&r.shelf);}
 function subInUse(c,x){const o=origCat(c.id);const ox=o&&o.subs.find(y=>y.id===x.id);return ox&&INVENTORY.some(r=>r.cat===o.name&&r.sub===ox.name&&r.shelf);}
-function catDel(k){const c=catDraft[k];if(c.fixed)return;if(catInUse(c)){toast('warning','不得刪除仍在架上的文具類別與單位名稱');return;}catDraft.splice(k,1);drawCatMgr();}
-function subDel(k,j){if(j===0)return;const c=catDraft[k];if(subInUse(c,c.subs[j])){toast('warning','不得刪除仍在架上的文具類別與單位名稱');return;}c.subs.splice(j,1);drawCatMgr();}
+function catDel(k){const c=catDraft[k];if(c.fixed)return;if(catInUse(c)){toast('warning','不得刪除仍在架上的類別與單位名稱');return;}catDraft.splice(k,1);drawCatMgr();}
+function subDel(k,j){if(j===0)return;const c=catDraft[k];if(subInUse(c,c.subs[j])){toast('warning','不得刪除仍在架上的類別與單位名稱');return;}c.subs.splice(j,1);drawCatMgr();}
 function catAdd(){catDraft.push({id:'c'+(++catSeq),name:'',code:'',open:true,subs:[{id:'s'+(++catSeq),name:'',code:''}]});drawCatMgr();const rows=$('catBody').querySelectorAll('tr.c-main');rows[rows.length-1].querySelector('input').focus();}
 function subAdd(k){catDraft[k].open=true;catDraft[k].subs.push({id:'s'+(++catSeq),name:'',code:''});drawCatMgr();const rows=$('catBody').querySelectorAll('tr.c-sub');let n=0;for(let i=0;i<=k;i++)n+=catDraft[i].open?catDraft[i].subs.length:0;rows[n-1].querySelector('input').focus();}
-function unitDel(k){if(INVENTORY.some(r=>r.unit===unitDraft[k].name&&r.shelf)){toast('warning','不得刪除仍在架上的文具類別與單位名稱');return;}unitDraft.splice(k,1);drawCatMgr();}
+function unitDel(k){if(INVENTORY.some(r=>r.unit===unitDraft[k].name&&r.shelf)){toast('warning','不得刪除仍在架上的類別與單位名稱');return;}unitDraft.splice(k,1);drawCatMgr();}
 function unitAdd(){unitDraft.push({name:''});drawCatMgr();$('unitBody').querySelector('tr:last-child input').focus();}
 function saveCategory(){
   const t=v=>String(v||'').trim();
@@ -1737,7 +1759,7 @@ function rpExport(){
 function invExport(){
   const cv=$('invCat').value,kw=($('invSearch').value||'').trim();
   const list=INVENTORY.filter(r=>(invFilter==='全部'||(invFilter==='庫存不足'?low(r):!low(r)))&&(!cv||r.cat===cv)&&(!$('invSub').value||r.sub===$('invSub').value)&&(!kw||r.name.includes(kw)));
-  const data=list.map(r=>({'料號':r.sku,'類別':r.cat,'子類別':r.sub||'','品項':r.name,'目前庫存數':r.stock,'已領用數':r.used,'安全庫存數':r.safe,'庫存狀態':low(r)?'庫存不足':'庫存安全','狀態':r.shelf?'上架':'下架','單位':r.unit,'單價 (元)':r.price,'備註':r.note}));
+  const data=list.map(r=>({'料號':r.sku,'主類別':r.cat,'子類別':r.sub||'','品項':r.name,'目前庫存數':r.stock,'已領用數':r.used,'安全庫存數':r.safe,'庫存狀態':low(r)?'庫存不足':'庫存安全','狀態':r.shelf?'上架':'下架','單位':r.unit,'單價 (元)':r.price,'備註':r.note}));
   if(exportXlsx(data,'庫存','庫存報表_2026-01-20.xlsx'))toast('success',`已輸出庫存報表（${data.length} 筆）`);
 }
 function exportXlsx(rows,sheet,filename){
