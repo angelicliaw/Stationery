@@ -938,6 +938,7 @@ function paintIcons(root=document){root.querySelectorAll('[data-ic]').forEach(el
 
 /* ================= Assets ================= */
 const IMG_PEN='images/pen.png';
+const IMG_PEN_OIL='images/pen_oil.jpg'; // 油性原子筆（藍／紅／黑）共用
 const IMG=sku=>'images/'+sku+'.jpg';
 
 /* ================= Data ================= */
@@ -1034,13 +1035,13 @@ let INVENTORY=[
  {sku:'OTHBAT0001',cat:'其它',sub:'電池',name:'AAA電池',stock:77,used:66,safe:100,shelf:false,unit:'顆',price:40,note:'-'},
  {sku:'OTHBAT0002',cat:'其它',sub:'電池',name:'AA電池',stock:123,used:66,safe:100,shelf:true,unit:'顆',price:40,note:'-',img:IMG('OTH0002')},
  {sku:'PAPPRINT0001',cat:'紙品',sub:'影印紙',name:'A4影印紙80磅',stock:123,used:66,safe:100,shelf:true,unit:'包',price:40,note:'-',img:IMG('PAP0001')},
- {sku:'PAPPRINT0002',cat:'紙品',sub:'影印紙',name:'A4厚磅紙',stock:123,used:66,safe:100,shelf:true,unit:'包',price:40,note:'-'},
+ {sku:'PAPPRINT0002',cat:'紙品',sub:'影印紙',name:'A4厚磅紙',stock:123,used:66,safe:100,shelf:true,unit:'包',price:40,note:'-',img:IMG('PAP0002')},
  {sku:'STAPEN0001',cat:'文具',sub:'原子筆',name:'原子筆 (藍) 0.5mm',stock:777,used:66,safe:100,shelf:true,unit:'支',price:10,note:'-',img:IMG_PEN},
  {sku:'STAPEN0002',cat:'文具',sub:'原子筆',name:'原子筆 (紅) 0.5mm',stock:777,used:66,safe:100,shelf:true,unit:'支',price:10,note:'-',img:IMG_PEN},
  {sku:'STAPEN0003',cat:'文具',sub:'原子筆',name:'原子筆 (黑) 0.5mm',stock:777,used:66,safe:100,shelf:true,unit:'支',price:10,note:'-',img:IMG_PEN},
- {sku:'STAPEN0004',cat:'文具',sub:'原子筆',name:'藍色油性原子筆',stock:777,used:66,safe:100,shelf:true,unit:'支',price:10,note:'-',img:IMG_PEN},
- {sku:'STAPEN0005',cat:'文具',sub:'原子筆',name:'紅色油性原子筆',stock:777,used:66,safe:100,shelf:true,unit:'支',price:10,note:'-',img:IMG_PEN},
- {sku:'STAPEN0006',cat:'文具',sub:'原子筆',name:'黑色油性原子筆',stock:777,used:66,safe:100,shelf:true,unit:'支',price:10,note:'-',img:IMG_PEN},
+ {sku:'STAPEN0004',cat:'文具',sub:'原子筆',name:'藍色油性原子筆',stock:777,used:66,safe:100,shelf:true,unit:'支',price:10,note:'-',img:IMG_PEN_OIL},
+ {sku:'STAPEN0005',cat:'文具',sub:'原子筆',name:'紅色油性原子筆',stock:777,used:66,safe:100,shelf:true,unit:'支',price:10,note:'-',img:IMG_PEN_OIL},
+ {sku:'STAPEN0006',cat:'文具',sub:'原子筆',name:'黑色油性原子筆',stock:777,used:66,safe:100,shelf:true,unit:'支',price:10,note:'-',img:IMG_PEN_OIL},
  {sku:'PAPFIL0001',cat:'紙品',sub:'資料夾',name:'L型資料夾',stock:180,used:20,safe:50,shelf:true,unit:'個',price:5,note:'-',img:IMG('FIL0001')},
  {sku:'STAPCL0001',cat:'文具',sub:'鉛筆',name:'自動鉛筆 2B',stock:120,used:12,safe:50,shelf:true,unit:'支',price:25,note:'-',img:IMG('PEN0007')},
  {sku:'STAERS0001',cat:'文具',sub:'修正用品',name:'橡皮擦',stock:120,used:8,safe:50,shelf:true,unit:'個',price:8,note:'-',img:IMG('PEN0008')},
@@ -1671,7 +1672,7 @@ let addRows=[];
 /* 料號 = 主類別代碼 + 子類別代碼 + 4 碼流水號（流水號依「主類別+子類別」各自累計） */
 function skuPrefix(cat,sub){const c=catOf(cat)||CATEGORIES[0];const x=c.subs.find(y=>y.name===sub)||c.subs[0];return c.code+x.code;}
 function nextSku(cat,sub,offset){const pre=skuPrefix(cat,sub);const max=INVENTORY.filter(r=>r.cat===cat&&r.sub===sub).reduce((m,r)=>Math.max(m,parseInt(r.sku.slice(-4))||0),0);return pre+String(max+offset+1).padStart(4,'0');}
-function initAddItems(){addRows=[{cat:'文具',sub:'原子筆',name:'黑色油性原子筆',img:IMG_PEN,unit:'支',stock:123,safe:100,price:10,shelf:true,note:''},{cat:'文具',sub:'原子筆',name:'藍色油性原子筆',img:null,unit:'支',stock:123,safe:100,price:10,shelf:true,note:''},{cat:'文具',sub:'原子筆',name:'紅色油性原子筆',img:IMG_PEN,unit:'支',stock:123,safe:100,price:10,shelf:true,note:''}];drawAddRows();}
+function initAddItems(){addRows=[{cat:'文具',sub:'原子筆',name:'黑色油性原子筆',img:IMG_PEN_OIL,unit:'支',stock:123,safe:100,price:10,shelf:true,note:''},{cat:'文具',sub:'原子筆',name:'藍色油性原子筆',img:null,unit:'支',stock:123,safe:100,price:10,shelf:true,note:''},{cat:'文具',sub:'原子筆',name:'紅色油性原子筆',img:IMG_PEN_OIL,unit:'支',stock:123,safe:100,price:10,shelf:true,note:''}];drawAddRows();}
 function drawAddRows(){
   const counter={};
   $('addBody').innerHTML=addRows.map((r,k)=>{if(!subsOf(r.cat).some(x=>x.name===r.sub))r.sub=subsOf(r.cat)[0]?.name;const key=r.cat+'|'+r.sub;counter[key]=(counter[key]||0);const sku=nextSku(r.cat,r.sub,counter[key]++);r.sku=sku;return `<tr class="main">
